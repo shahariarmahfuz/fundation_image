@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Self-hosted Bornomala font files (400 Regular and 700 Bold only).
+ * Place Bornomala-Regular.woff2 and Bornomala-Bold.woff2 inside frontend/public/fonts/.
+ * Do NOT declare intermediate weights (500, 600, 800). */
+@font-face {
+  font-family: "Bornomala";
+  src: url("/fonts/Bornomala-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bornomala";
+  src: url("/fonts/Bornomala-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f7f8f7;
+  --surface: #ffffff;
+  --surface-muted: #edf6f2;
+  --border: #d5dbd7;
+  --border-ink: #171614;
+  --text: #141917;
+  --text-muted: #4b5550;
+  --primary: #0b6b46;
+  --primary-hover: #085437;
+  --primary-soft: #edf6f2;
+  --footer-bg: #063724;
+  --danger: #991b1b;
+  --danger-soft: #fef2f2;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-ink: var(--border-ink);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-footer: var(--footer-bg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Bornomala", var(--font-noto-bengali), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Bornomala", var(--font-noto-bengali), Georgia, serif;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+strong,
+b,
+th {
+  font-weight: 700;
+}
+
+/* Crisp black-bordered transparency & admin ledger tables */
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #171614;
+  background-color: #ffffff;
+}
+
+.ledger-table th {
+  border: 1px solid #171614;
+  background-color: #edf6f2;
+  color: #141917;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.ledger-table td {
+  border: 1px solid #171614;
+  color: #141917;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.ledger-table tbody tr:nth-child(even) td {
+  background-color: #f7f8f7;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #141917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #171614 !important;
+    box-shadow: none !important;
+  }
+
+  .ledger-table th {
+    background-color: #edf6f2 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
