@@ -26,13 +26,13 @@ export function DonationReceipt({
   onNewDonation: () => void;
 }) {
   return (
-    <div className="print-container mx-auto max-w-2xl rounded-xl border border-[#171614] bg-white p-6 sm:p-8">
+    <div className="print-container mx-auto max-w-2xl rounded-xl border border-[#1F2937] bg-white p-6 sm:p-8">
       <div className="mb-6 flex flex-col items-center gap-3 text-center">
-        <CheckCircle2 className="h-12 w-12 text-[#0B6B46]" aria-hidden="true" />
-        <h2 className="text-2xl font-bold text-[#141917]">
+        <CheckCircle2 className="h-12 w-12 text-[#0B5D44]" aria-hidden="true" />
+        <h2 className="text-2xl font-bold text-[#17211E]">
           অনুদানের তথ্য সফলভাবে গৃহীত হয়েছে
         </h2>
-        <p className="max-w-lg text-sm leading-relaxed text-[#4B5550]">
+        <p className="max-w-lg text-sm leading-relaxed text-[#4E5D58]">
           {messageBn}
         </p>
         <Badge variant="neutral">যাচাইয়ের অপেক্ষায়</Badge>
@@ -42,7 +42,7 @@ export function DonationReceipt({
         <tbody>
           <tr>
             <th className="w-[42%]">রেফারেন্স কোড</th>
-            <td className="font-bold tabular-nums text-[#0B6B46]">
+            <td className="font-bold tabular-nums text-[#0B5D44]">
               {referenceCode}
             </td>
           </tr>

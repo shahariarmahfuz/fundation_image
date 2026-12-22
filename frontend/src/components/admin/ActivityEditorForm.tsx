@@ -91,7 +91,7 @@ export function ActivityEditorForm({
 
   return (
     <Card className="p-5 sm:p-6">
-      <h2 className="mb-4 text-lg font-bold text-[#141917]">
+      <h2 className="mb-4 text-lg font-bold text-[#17211E]">
         {initial ? "কার্যক্রম সম্পাদনা" : "নতুন কার্যক্রম যুক্ত করুন"}
       </h2>
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -271,12 +271,12 @@ export function ActivityEditorForm({
           />
         </div>
 
-        <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-bold text-[#141917]">
+        <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-bold text-[#17211E]">
           <input
             type="checkbox"
             checked={isPublished}
             onChange={(e) => setIsPublished(e.target.checked)}
-            className="h-4 w-4 accent-[#0B6B46]"
+            className="h-4 w-4 accent-[#0B5D44]"
           />
           পাবলিক ওয়েবসাইটে প্রকাশ করুন
         </label>

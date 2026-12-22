@@ -41,12 +41,12 @@ export function LedgerFilters({
   }
 
   return (
-    <div className="no-print flex flex-col gap-3 rounded-lg border border-[#D5DBD7] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="no-print flex flex-col gap-3 rounded-lg border border-[#D1DBD7] bg-white p-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="grid flex-1 gap-3 sm:grid-cols-3">
         <div>
           <label
             htmlFor="filter-fund"
-            className="mb-1 block text-xs font-bold text-[#4B5550]"
+            className="mb-1 block text-xs font-bold text-[#4E5D58]"
           >
             তহবিল
           </label>
@@ -67,7 +67,7 @@ export function LedgerFilters({
         <div>
           <label
             htmlFor="filter-category"
-            className="mb-1 block text-xs font-bold text-[#4B5550]"
+            className="mb-1 block text-xs font-bold text-[#4E5D58]"
           >
             ব্যয়ের বিভাগ
           </label>
@@ -88,7 +88,7 @@ export function LedgerFilters({
         <div>
           <label
             htmlFor="filter-year"
-            className="mb-1 block text-xs font-bold text-[#4B5550]"
+            className="mb-1 block text-xs font-bold text-[#4E5D58]"
           >
             বছর
           </label>

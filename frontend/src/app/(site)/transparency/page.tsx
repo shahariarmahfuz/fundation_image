@@ -1,87 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { DisbursementsTable } from "@/components/transparency/DisbursementsTable";
-import { DonationsTable } from "@/components/transparency/DonationsTable";
-import { FundBreakdownTable } from "@/components/transparency/FundBreakdownTable";
-import { LedgerFilters } from "@/components/transparency/LedgerFilters";
-import { LedgerSummaryCards } from "@/components/transparency/LedgerSummaryCards";
+import { VerifiedLedgerClient } from "@/components/transparency/VerifiedLedgerClient";
 import { buttonClasses } from "@/components/ui/Button";
-import { InlineAlert } from "@/components/ui/InlineAlert";
-import { fetchTransparency } from "@/lib/api";
+import { getTotalDistributed } from "@/data/activities";
+import { formatTaka } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = buildMetadata({
-  title: "আয়-ব্যয় ও স্বচ্ছতা খাতা",
+  title: "স্বচ্ছতার হিসাব (৯৬,৫০০৳ লেজার)",
   description:
-    "ভ্রাতৃত্ব ফাউন্ডেশনের উন্মুক্ত আর্থিক স্বচ্ছতা খাতা: যাচাইকৃত অনুদান, ব্যয়ের বিবরণ এবং তহবিলভিত্তিক অবশিষ্ট ব্যালেন্স।",
+    "ভ্রাতৃত্ব ফাউন্ডেশনের সকল ১৬টি যাচাইকৃত আর্থিক উদ্যোগের পূর্ণাঙ্গ ও অনুসন্ধানযোগ্য স্বচ্ছতা খাতা।",
   path: "/transparency",
 });
 
-export default async function TransparencyPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ fund?: string; category?: string; year?: string }>;
-}) {
-  const { fund = "", category = "", year = "" } = await searchParams;
-  const [{ data, offline }, unfiltered] = await Promise.all([
-    fetchTransparency({
-      fund: fund || undefined,
-      category: category || undefined,
-      year: year || undefined,
-    }),
-    category ? fetchTransparency({}) : Promise.resolve({ data: null, offline: false }),
-  ]);
-
-  const categoriesSource = unfiltered.data?.disbursements ?? data?.disbursements ?? [];
-  const categories = Array.from(
-    new Set(categoriesSource.map((d) => d.category_bn)),
-  ).sort();
+export default function TransparencyPage() {
+  const total = getTotalDistributed();
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
-      <header className="space-y-2 border-b border-[#D5DBD7] pb-6">
-        <p className="text-sm font-bold text-[#0B6B46]">উন্মুক্ত হিসাবরক্ষণ</p>
-        <h1 className="text-3xl font-bold text-[#141917] sm:text-4xl">
-          আয়-ব্যয় ও স্বচ্ছতা খাতা
+      <header className="space-y-2 border-b border-[#D1DBD7] pb-6">
+        <p className="text-sm font-bold text-[#0B5D44]">শতভাগ স্বচ্ছ হিসাবরক্ষণ</p>
+        <h1 className="text-3xl font-bold text-[#17211E] sm:text-4xl">
+          স্বচ্ছতার পূর্ণাঙ্গ হিসাব ({formatTaka(total)})
         </h1>
-        <p className="max-w-3xl text-base text-[#4B5550]">
-          কেবল অ্যাডমিন কর্তৃক যাচাইকৃত অনুদান এবং ব্যয়ের হিসাব এখানে সরাসরি
-          ডাটাবেস থেকে গণনা করে প্রদর্শিত হয়। দাতাদের মোবাইল নম্বর ও ট্রানজেকশন
-          আইডি কখনোই প্রকাশ করা হয় না।
+        <p className="max-w-3xl text-base text-[#4E5D58]">
+          নিচের তালিকায় আমাদের যাচাইকৃত ১৬টি আর্থিক উদ্যোগের হিসাব রয়েছে। যেকোনো
+          বিভাগ বা গ্রাম নির্বাচন করলে মোট হিসাব স্বয়ংক্রিয়ভাবে আপডেট হবে।
         </p>
       </header>
 
-      {offline || !data ? (
-        <InlineAlert
-          type="error"
-          message="স্বচ্ছতা খাতার তথ্য এই মুহূর্তে লোড করা সম্ভব হয়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
-        />
-      ) : (
-        <div className="space-y-8">
-          <LedgerSummaryCards summary={data.summary} />
+      <VerifiedLedgerClient />
 
-          <LedgerFilters
-            funds={data.fund_breakdown}
-            categories={categories}
-            activeFund={fund}
-            activeCategory={category}
-            activeYear={year}
-          />
-
-          <FundBreakdownTable rows={data.fund_breakdown} />
-          <DonationsTable donations={data.recent_verified_donations} />
-          <DisbursementsTable disbursements={data.disbursements} />
-
-          <div className="no-print flex justify-center pt-4">
-            <Link href="/donate" className={buttonClasses("primary", "lg")}>
-              স্বচ্ছ এই উদ্যোগে অনুদান দিন
-            </Link>
-          </div>
-        </div>
-      )}
+      <div className="no-print flex justify-center pt-4">
+        <Link href="/donate" className={buttonClasses("primary", "lg")}>
+          এই স্বচ্ছ উদ্যোগে সহায়তা করুন
+        </Link>
+      </div>
     </div>
   );
 }

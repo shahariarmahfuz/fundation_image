@@ -27,14 +27,14 @@ export function ImpactSummaryBox({
   return (
     <aside
       aria-label="কার্যক্রমের সারসংক্ষেপ"
-      className="grid grid-cols-1 gap-3 rounded-lg border border-[#171614] bg-[#EDF6F2] p-4 sm:grid-cols-2 sm:p-5"
+      className="grid grid-cols-1 gap-3 rounded-lg border border-[#1F2937] bg-[#EDF5F2] p-4 sm:grid-cols-2 sm:p-5"
     >
       {rows.map(({ icon: Icon, label, value }) => (
         <div key={label} className="flex items-start gap-2.5">
-          <Icon className="mt-1 h-4 w-4 shrink-0 text-[#0B6B46]" aria-hidden="true" />
+          <Icon className="mt-1 h-4 w-4 shrink-0 text-[#0B5D44]" aria-hidden="true" />
           <div>
-            <p className="text-xs font-bold text-[#4B5550]">{label}</p>
-            <p className="text-sm font-bold tabular-nums text-[#141917] sm:text-base">
+            <p className="text-xs font-bold text-[#4E5D58]">{label}</p>
+            <p className="text-sm font-bold tabular-nums text-[#17211E] sm:text-base">
               {value}
             </p>
           </div>

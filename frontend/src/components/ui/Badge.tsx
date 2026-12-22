@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 type BadgeVariant = "emerald" | "neutral" | "danger" | "solid";
 
 const STYLES: Record<BadgeVariant, string> = {
-  emerald: "bg-[#EDF6F2] text-[#0B6B46] border border-[#0B6B46]/25",
-  neutral: "bg-[#F7F8F7] text-[#4B5550] border border-[#D5DBD7]",
+  emerald: "bg-[#EDF5F2] text-[#0B5D44] border border-[#0B5D44]/20",
+  neutral: "bg-[#F8FAF9] text-[#4E5D58] border border-[#D1DBD7]",
   danger: "bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]",
-  solid: "bg-[#0B6B46] text-white border border-[#0B6B46]",
+  solid: "bg-[#0B5D44] text-white border border-[#0B5D44]",
 };
 
 export function Badge({
@@ -20,7 +20,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded px-2.5 py-0.5 text-xs font-bold leading-snug ${STYLES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-bold leading-snug ${STYLES[variant]} ${className}`}
     >
       {children}
     </span>

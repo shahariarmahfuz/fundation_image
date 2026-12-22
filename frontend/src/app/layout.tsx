@@ -1,30 +1,48 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Bengali } from "next/font/google";
+import { Ubuntu } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Toaster } from "sonner";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getAssetAvailability } from "@/lib/assets";
+import { SITE_CONFIG } from "@/config/site";
 import { getSiteUrl } from "@/lib/env";
-import { DEFAULT_OG_IMAGE, SITE_NAME_BN, SITE_NAME_EN, absoluteUrl } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali", "latin"],
+const bornomala = localFont({
+  src: [
+    {
+      path: "../../public/fonts/Bornomala-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/Bornomala-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-bornomala",
+  display: "swap",
+});
+
+const ubuntu = Ubuntu({
+  subsets: ["latin"],
   weight: ["400", "700"],
-  variable: "--font-noto-bengali",
+  variable: "--font-ubuntu",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${SITE_NAME_BN} — মানবতার সেবায়, স্বচ্ছতার সাথে`,
-    template: `%s | ${SITE_NAME_BN}`,
+    default: `${SITE_CONFIG.nameBn} — ${SITE_CONFIG.taglineBn}`,
+    template: `%s | ${SITE_CONFIG.nameBn}`,
   },
-  description:
-    "ভ্রাতৃত্ব ফাউন্ডেশন বাংলাদেশের একটি মানবিক ও কল্যাণমূলক সংস্থা। স্বচ্ছ আয়-ব্যয় খাতা, যাচাইকৃত অনুদান এবং মাঠপর্যায়ের সেবা প্রতিবেদন।",
+  description: SITE_CONFIG.descriptionBn,
   openGraph: {
-    siteName: SITE_NAME_BN,
+    siteName: SITE_CONFIG.nameBn,
     locale: "bn_BD",
     type: "website",
     images: [
@@ -32,57 +50,45 @@ export const metadata: Metadata = {
         url: absoluteUrl(DEFAULT_OG_IMAGE),
         width: 1200,
         height: 630,
-        alt: SITE_NAME_BN,
+        alt: SITE_CONFIG.nameBn,
       },
     ],
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const { hasBornomalaRegular, hasBornomalaBold } = getAssetAvailability();
   const siteUrl = getSiteUrl();
 
   return (
-    <html lang="bn" className={notoSansBengali.variable}>
-      <head>
-        {hasBornomalaRegular && (
-          <link
-            rel="preload"
-            href="/fonts/Bornomala-Regular.woff2"
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-          />
-        )}
-        {hasBornomalaBold && (
-          <link
-            rel="preload"
-            href="/fonts/Bornomala-Bold.woff2"
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-          />
-        )}
-      </head>
-      <body className="min-h-screen bg-[#F7F8F7] text-[#141917] antialiased">
+    <html lang="bn" className={`${bornomala.variable} ${ubuntu.variable}`}>
+      <body className="min-h-screen bg-[#F8FAF9] text-[#17211E] antialiased">
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "NGO",
-            name: SITE_NAME_BN,
-            alternateName: SITE_NAME_EN,
+            name: SITE_CONFIG.nameBn,
+            alternateName: SITE_CONFIG.nameEn,
             url: siteUrl,
             logo: absoluteUrl("/images/logo.png"),
-            description:
-              "বাংলাদেশভিত্তিক মানবিক কল্যাণ ও স্বেচ্ছাসেবী ফাউন্ডেশন।",
+            description: SITE_CONFIG.descriptionBn,
             address: {
               "@type": "PostalAddress",
-              addressLocality: "Dhaka",
+              addressLocality: "Sonargaon, Narayanganj",
               addressCountry: "BD",
             },
           }}
         />
         {children}
+        <Toaster
+          position="top-center"
+          toastOptions={{
+            style: {
+              fontFamily: "var(--font-bornomala), var(--font-ubuntu), sans-serif",
+              borderColor: "#0B5D44",
+              color: "#17211E",
+            },
+          }}
+        />
       </body>
     </html>
   );

@@ -36,13 +36,13 @@ export function AmountSelector({
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <p className="text-sm font-bold text-[#141917]">
+        <p className="text-sm font-bold text-[#17211E]">
           ২. অনুদানের ধরন ও পরিমাণ নির্বাচন করুন
         </p>
         <div
           role="group"
           aria-label="অনুদানের ধরন"
-          className="inline-grid w-full grid-cols-2 rounded-md border border-[#D5DBD7] bg-[#F7F8F7] p-1 sm:w-auto sm:min-w-[260px]"
+          className="inline-grid w-full grid-cols-2 rounded-md border border-[#D1DBD7] bg-[#F8FAF9] p-1 sm:w-auto sm:min-w-[260px]"
         >
           {(
             [
@@ -59,8 +59,8 @@ export function AmountSelector({
                 onClick={() => onFrequencyChange(opt.value)}
                 className={`min-h-[44px] cursor-pointer rounded px-4 text-sm font-bold transition-colors ${
                   active
-                    ? "bg-[#0B6B46] text-white"
-                    : "text-[#141917] hover:text-[#0B6B46]"
+                    ? "bg-[#0B5D44] text-white"
+                    : "text-[#17211E] hover:text-[#0B5D44]"
                 }`}
               >
                 {opt.label}
@@ -81,8 +81,8 @@ export function AmountSelector({
               onClick={() => onAmountChange(String(preset))}
               className={`min-h-[48px] cursor-pointer rounded-md border px-3 py-2 text-center text-sm font-bold tabular-nums transition-colors ${
                 active
-                  ? "border-[#0B6B46] bg-[#0B6B46] text-white"
-                  : "border-[#D5DBD7] bg-white text-[#141917] hover:border-[#0B6B46] hover:bg-[#EDF6F2]"
+                  ? "border-[#0B5D44] bg-[#0B5D44] text-white"
+                  : "border-[#D1DBD7] bg-white text-[#17211E] hover:border-[#0B5D44] hover:bg-[#EDF5F2]"
               }`}
             >
               ৳{toBnDigits(preset.toLocaleString("en-IN"))}
@@ -92,7 +92,7 @@ export function AmountSelector({
       </div>
 
       {IMPACT_HINTS[currentNum] && (
-        <p className="rounded-md border border-[#0B6B46]/25 bg-[#EDF6F2] px-3.5 py-2 text-xs text-[#085437]">
+        <p className="rounded-md border border-[#0B5D44]/25 bg-[#EDF5F2] px-3.5 py-2 text-xs text-[#084734]">
           প্রভাব ধারণা: {IMPACT_HINTS[currentNum]}
         </p>
       )}

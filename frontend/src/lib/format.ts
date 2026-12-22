@@ -8,12 +8,20 @@ export function toBnDigits(input: string | number): string {
 
 export function formatBdt(value: string | number | null | undefined, showDecimals = false): string {
   const num = Number(value ?? 0);
-  if (!Number.isFinite(num)) return "৳০";
+  if (!Number.isFinite(num)) return "০৳";
   const formatted = new Intl.NumberFormat("en-IN", {
     minimumFractionDigits: showDecimals ? 2 : 0,
     maximumFractionDigits: showDecimals ? 2 : 0,
   }).format(num);
-  return `৳${toBnDigits(formatted)}`;
+  return `${toBnDigits(formatted)}৳`;
+}
+
+export function formatTaka(value: number): string {
+  return formatBdt(value, false);
+}
+
+export function formatBnPercent(value: number): string {
+  return `${toBnDigits(value.toFixed(1))}%`;
 }
 
 export function formatBnNumber(value: number | string | null | undefined): string {

@@ -15,12 +15,12 @@ export function ActivityGallery({
 
   return (
     <section aria-label="কার্যক্রমের ছবি" className="space-y-3">
-      <h2 className="text-xl font-bold text-[#141917]">ছবির গ্যালারি</h2>
+      <h2 className="text-xl font-bold text-[#17211E]">ছবির গ্যালারি</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {validUrls.map((src, idx) => (
           <figure
             key={`${src}-${idx}`}
-            className="overflow-hidden rounded-lg border border-[#D5DBD7] bg-[#EDF6F2]"
+            className="overflow-hidden rounded-lg border border-[#D1DBD7] bg-[#EDF5F2]"
           >
             <img
               src={src}

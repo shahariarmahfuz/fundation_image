@@ -8,7 +8,7 @@ export function DonationsTable({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-bold text-[#141917]">
+      <h2 className="text-xl font-bold text-[#17211E]">
         যাচাইকৃত অনুদান তালিকা (আয়)
       </h2>
       <div className="overflow-x-auto">
@@ -25,7 +25,7 @@ export function DonationsTable({
           <tbody>
             {donations.length === 0 ? (
               <tr>
-                <td colSpan={5} className="py-6 text-center text-[#4B5550]">
+                <td colSpan={5} className="py-6 text-center text-[#4E5D58]">
                   নির্বাচিত ফিল্টারে কোনো যাচাইকৃত অনুদান পাওয়া যায়নি।
                 </td>
               </tr>

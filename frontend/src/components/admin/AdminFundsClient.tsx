@@ -151,8 +151,8 @@ export function AdminFundsClient() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#141917]">তহবিল ব্যবস্থাপনা</h1>
-          <p className="text-sm text-[#4B5550]">
+          <h1 className="text-2xl font-bold text-[#17211E]">তহবিল ব্যবস্থাপনা</h1>
+          <p className="text-sm text-[#4E5D58]">
             অনুদানের খাত, লক্ষ্যমাত্রা ও নির্ধারিত টাকার অপশন পরিচালনা করুন।
           </p>
         </div>
@@ -166,7 +166,7 @@ export function AdminFundsClient() {
 
       {showForm && (
         <Card className="p-5 sm:p-6">
-          <h2 className="mb-4 text-lg font-bold text-[#141917]">
+          <h2 className="mb-4 text-lg font-bold text-[#17211E]">
             {editing ? "তহবিল সম্পাদনা" : "নতুন তহবিল তৈরি"}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -304,7 +304,7 @@ export function AdminFundsClient() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={6} className="py-8 text-center text-[#4B5550]">
+                <td colSpan={6} className="py-8 text-center text-[#4E5D58]">
                   লোড হচ্ছে...
                 </td>
               </tr>
@@ -313,7 +313,7 @@ export function AdminFundsClient() {
                 <tr key={f.id}>
                   <td>
                     <div className="font-bold">{f.title_bn}</div>
-                    <div className="text-xs text-[#4B5550]">/{f.slug}</div>
+                    <div className="text-xs text-[#4E5D58]">/{f.slug}</div>
                   </td>
                   <td className="text-right tabular-nums">
                     {formatBdt(f.raised_amount)}

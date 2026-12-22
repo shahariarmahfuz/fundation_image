@@ -29,13 +29,13 @@ export function LedgerSummaryCards({
       {cards.map((card, i) => (
         <div
           key={card.label}
-          className={`rounded-lg border border-[#171614] p-5 ${
-            i === 2 ? "bg-[#0B6B46] text-white" : "bg-white text-[#141917]"
+          className={`rounded-lg border border-[#1F2937] p-5 ${
+            i === 2 ? "bg-[#0B5D44] text-white" : "bg-white text-[#17211E]"
           }`}
         >
           <p
             className={`text-sm font-bold ${
-              i === 2 ? "text-white/90" : "text-[#4B5550]"
+              i === 2 ? "text-white/90" : "text-[#4E5D58]"
             }`}
           >
             {card.label}
@@ -45,7 +45,7 @@ export function LedgerSummaryCards({
           </p>
           <p
             className={`mt-1 text-xs ${
-              i === 2 ? "text-white/80" : "text-[#4B5550]"
+              i === 2 ? "text-white/80" : "text-[#4E5D58]"
             }`}
           >
             {card.sub}

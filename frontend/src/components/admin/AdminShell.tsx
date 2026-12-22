@@ -73,7 +73,7 @@ export function AdminShell({
 
   if (checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F8F7] text-sm font-bold text-[#4B5550]">
+      <div className="flex min-h-screen items-center justify-center bg-[#F8FAF9] text-sm font-bold text-[#4E5D58]">
         অ্যাডমিন সেশন যাচাই হচ্ছে...
       </div>
     );
@@ -81,13 +81,13 @@ export function AdminShell({
 
   const navContent = (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2.5 border-b border-[#D5DBD7] px-4 py-4">
+      <div className="flex items-center gap-2.5 border-b border-[#D1DBD7] px-4 py-4">
         <BrandLogo hasLogoFile={hasLogoFile} size="sm" />
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[#0B6B46]">
+          <p className="truncate text-sm font-bold text-[#0B5D44]">
             ভ্রাতৃত্ব ফাউন্ডেশন
           </p>
-          <p className="truncate text-xs text-[#4B5550]">অ্যাডমিন প্যানেল</p>
+          <p className="truncate text-xs text-[#4E5D58]">অ্যাডমিন প্যানেল</p>
         </div>
       </div>
 
@@ -102,8 +102,8 @@ export function AdminShell({
               onClick={() => setDrawerOpen(false)}
               className={`flex min-h-[42px] items-center gap-2.5 rounded-md px-3 text-sm font-bold transition-colors ${
                 active
-                  ? "bg-[#0B6B46] text-white"
-                  : "text-[#141917] hover:bg-[#EDF6F2] hover:text-[#0B6B46]"
+                  ? "bg-[#0B5D44] text-white"
+                  : "text-[#17211E] hover:bg-[#EDF5F2] hover:text-[#0B5D44]"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -113,9 +113,9 @@ export function AdminShell({
         })}
       </nav>
 
-      <div className="space-y-2 border-t border-[#D5DBD7] p-4">
-        <div className="text-xs text-[#4B5550]">
-          <p className="truncate font-bold text-[#141917]">{admin?.name}</p>
+      <div className="space-y-2 border-t border-[#D1DBD7] p-4">
+        <div className="text-xs text-[#4E5D58]">
+          <p className="truncate font-bold text-[#17211E]">{admin?.name}</p>
           <p className="truncate">{admin?.email}</p>
         </div>
         <Button
@@ -132,26 +132,26 @@ export function AdminShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F7F8F7]">
-      <aside className="hidden w-64 shrink-0 border-r border-[#D5DBD7] bg-white lg:block">
+    <div className="flex min-h-screen bg-[#F8FAF9]">
+      <aside className="hidden w-64 shrink-0 border-r border-[#D1DBD7] bg-white lg:block">
         {navContent}
       </aside>
 
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-[100] flex bg-[#141917]/50 lg:hidden"
+          className="fixed inset-0 z-[100] flex bg-[#17211E]/50 lg:hidden"
           onClick={() => setDrawerOpen(false)}
         >
           <aside
             className="flex h-dvh w-64 flex-col bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex shrink-0 justify-end border-b border-[#D5DBD7] p-2">
+            <div className="flex shrink-0 justify-end border-b border-[#D1DBD7] p-2">
               <button
                 type="button"
                 aria-label="মেনু বন্ধ করুন"
                 onClick={() => setDrawerOpen(false)}
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#D5DBD7] text-[#141917]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#D1DBD7] text-[#17211E]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -162,21 +162,21 @@ export function AdminShell({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-[#D5DBD7] bg-white px-4 py-3 lg:px-8">
+        <header className="flex items-center justify-between border-b border-[#D1DBD7] bg-white px-4 py-3 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="মেনু খুলুন"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D5DBD7] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D1DBD7] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <Link href="/" className="text-sm font-bold text-[#0B6B46] hover:underline">
+            <Link href="/" className="text-sm font-bold text-[#0B5D44] hover:underline">
               ← মূল ওয়েবসাইট দেখুন
             </Link>
           </div>
-          <span className="hidden text-xs text-[#4B5550] sm:inline">
+          <span className="hidden text-xs text-[#4E5D58] sm:inline">
             সুরক্ষিত HttpOnly সেশন সক্রিয়
           </span>
         </header>

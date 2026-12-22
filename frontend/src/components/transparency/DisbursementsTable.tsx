@@ -8,7 +8,7 @@ export function DisbursementsTable({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-bold text-[#141917]">
+      <h2 className="text-xl font-bold text-[#17211E]">
         সহায়তা ও ব্যয়ের হিসাব (ব্যয়)
       </h2>
       <div className="overflow-x-auto">
@@ -26,7 +26,7 @@ export function DisbursementsTable({
           <tbody>
             {disbursements.length === 0 ? (
               <tr>
-                <td colSpan={6} className="py-6 text-center text-[#4B5550]">
+                <td colSpan={6} className="py-6 text-center text-[#4E5D58]">
                   নির্বাচিত ফিল্টারে কোনো ব্যয়ের এন্ট্রি পাওয়া যায়নি।
                 </td>
               </tr>
@@ -42,7 +42,7 @@ export function DisbursementsTable({
                       <div className="font-bold">
                         {item.fund_title_bn || "সাধারণ তহবিল"}
                       </div>
-                      <div className="text-xs text-[#4B5550]">
+                      <div className="text-xs text-[#4E5D58]">
                         {item.category_bn}
                       </div>
                     </td>
@@ -57,12 +57,12 @@ export function DisbursementsTable({
                           href={receiptHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-[#0B6B46] underline underline-offset-2"
+                          className="font-bold text-[#0B5D44] underline underline-offset-2"
                         >
                           দেখুন
                         </a>
                       ) : (
-                        <span className="text-[#4B5550]">—</span>
+                        <span className="text-[#4E5D58]">—</span>
                       )}
                     </td>
                   </tr>

@@ -121,8 +121,8 @@ export function AdminActivitiesClient() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#141917]">কার্যক্রম পরিচালনা</h1>
-          <p className="text-sm text-[#4B5550]">
+          <h1 className="text-2xl font-bold text-[#17211E]">কার্যক্রম পরিচালনা</h1>
+          <p className="text-sm text-[#4E5D58]">
             সম্পন্ন মানবিক কাজের প্রতিবেদন তৈরি, সম্পাদনা ও প্রকাশ করুন।
           </p>
         </div>
@@ -168,13 +168,13 @@ export function AdminActivitiesClient() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-[#4B5550]">
+                <td colSpan={7} className="py-8 text-center text-[#4E5D58]">
                   লোড হচ্ছে...
                 </td>
               </tr>
             ) : items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-[#4B5550]">
+                <td colSpan={7} className="py-8 text-center text-[#4E5D58]">
                   কোনো কার্যক্রম পাওয়া যায়নি।
                 </td>
               </tr>
@@ -183,7 +183,7 @@ export function AdminActivitiesClient() {
                 <tr key={item.id}>
                   <td>
                     <div className="font-bold">{item.title_bn}</div>
-                    <div className="text-xs text-[#4B5550]">/{item.slug}</div>
+                    <div className="text-xs text-[#4E5D58]">/{item.slug}</div>
                   </td>
                   <td>{item.category_bn}</td>
                   <td className="whitespace-nowrap">

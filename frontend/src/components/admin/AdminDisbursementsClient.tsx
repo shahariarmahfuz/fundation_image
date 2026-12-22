@@ -155,8 +155,8 @@ export function AdminDisbursementsClient() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#141917]">ব্যয়ের হিসাব</h1>
-          <p className="text-sm text-[#4B5550]">
+          <h1 className="text-2xl font-bold text-[#17211E]">ব্যয়ের হিসাব</h1>
+          <p className="text-sm text-[#4E5D58]">
             এখানে যুক্ত প্রতিটি এন্ট্রি সরাসরি পাবলিক স্বচ্ছতা খাতায় প্রদর্শিত হবে।
           </p>
         </div>
@@ -170,7 +170,7 @@ export function AdminDisbursementsClient() {
 
       {showForm && (
         <Card className="p-5 sm:p-6">
-          <h2 className="mb-4 text-lg font-bold text-[#141917]">
+          <h2 className="mb-4 text-lg font-bold text-[#17211E]">
             {editing ? "ব্যয়ের এন্ট্রি সম্পাদনা" : "নতুন ব্যয়ের এন্ট্রি"}
           </h2>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -302,7 +302,7 @@ export function AdminDisbursementsClient() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={5} className="py-8 text-center text-[#4B5550]">
+                <td colSpan={5} className="py-8 text-center text-[#4E5D58]">
                   লোড হচ্ছে...
                 </td>
               </tr>
@@ -314,7 +314,7 @@ export function AdminDisbursementsClient() {
                   </td>
                   <td>
                     <div className="font-bold">{item.title_bn}</div>
-                    <div className="text-xs text-[#4B5550]">
+                    <div className="text-xs text-[#4E5D58]">
                       {item.fund_title_bn || "সাধারণ"} · {item.category_bn}
                     </div>
                   </td>

@@ -116,8 +116,8 @@ export function AdminDonationsClient() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-2xl font-bold text-[#141917]">অনুদান যাচাই ও ব্যবস্থাপনা</h1>
-        <p className="text-sm text-[#4B5550]">
+        <h1 className="text-2xl font-bold text-[#17211E]">অনুদান যাচাই ও ব্যবস্থাপনা</h1>
+        <p className="text-sm text-[#4E5D58]">
           কেবল অ্যাডমিন প্যানেলেই দাতার মোবাইল নম্বর ও ট্রানজেকশন আইডি দেখা যায়।
         </p>
       </header>
@@ -136,8 +136,8 @@ export function AdminDonationsClient() {
               }}
               className={`min-h-[40px] cursor-pointer rounded-md border px-4 text-sm font-bold transition-colors ${
                 active
-                  ? "border-[#0B6B46] bg-[#0B6B46] text-white"
-                  : "border-[#D5DBD7] bg-white text-[#141917] hover:border-[#0B6B46]"
+                  ? "border-[#0B5D44] bg-[#0B5D44] text-white"
+                  : "border-[#D1DBD7] bg-white text-[#17211E] hover:border-[#0B5D44]"
               }`}
             >
               {tab.label}
@@ -164,13 +164,13 @@ export function AdminDonationsClient() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-[#4B5550]">
+                <td colSpan={7} className="py-8 text-center text-[#4E5D58]">
                   লোড হচ্ছে...
                 </td>
               </tr>
             ) : items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-8 text-center text-[#4B5550]">
+                <td colSpan={7} className="py-8 text-center text-[#4E5D58]">
                   কোনো অনুদান রেকর্ড পাওয়া যায়নি।
                 </td>
               </tr>
@@ -179,7 +179,7 @@ export function AdminDonationsClient() {
                 <tr key={item.id}>
                   <td className="whitespace-nowrap">
                     <div className="font-bold tabular-nums">{item.reference_code}</div>
-                    <div className="text-xs text-[#4B5550]">
+                    <div className="text-xs text-[#4E5D58]">
                       {formatBnDate(item.created_at)}
                     </div>
                   </td>
@@ -187,14 +187,14 @@ export function AdminDonationsClient() {
                     <div className="font-bold">
                       {item.donor_name}{" "}
                       {item.is_anonymous && (
-                        <span className="text-xs text-[#4B5550]">(গোপন)</span>
+                        <span className="text-xs text-[#4E5D58]">(গোপন)</span>
                       )}
                     </div>
-                    <div className="text-xs tabular-nums text-[#4B5550]">
+                    <div className="text-xs tabular-nums text-[#4E5D58]">
                       {item.donor_contact}
                     </div>
                     {item.note && (
-                      <div className="mt-1 text-xs text-[#4B5550]">
+                      <div className="mt-1 text-xs text-[#4E5D58]">
                         নোট: {item.note}
                       </div>
                     )}
@@ -204,7 +204,7 @@ export function AdminDonationsClient() {
                     <div className="font-bold">
                       {paymentMethodLabel(item.payment_method)}
                     </div>
-                    <div className="text-xs font-mono text-[#141917]">
+                    <div className="text-xs font-mono text-[#17211E]">
                       {item.transaction_ref}
                     </div>
                   </td>

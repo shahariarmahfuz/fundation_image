@@ -1,36 +1,17 @@
 @import "tailwindcss";
 
-/* Self-hosted Bornomala font files (400 Regular and 700 Bold only).
- * Place Bornomala-Regular.woff2 and Bornomala-Bold.woff2 inside frontend/public/fonts/.
- * Do NOT declare intermediate weights (500, 600, 800). */
-@font-face {
-  font-family: "Bornomala";
-  src: url("/fonts/Bornomala-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Bornomala";
-  src: url("/fonts/Bornomala-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --bg: #f7f8f7;
+  --bg: #f8faf9;
   --surface: #ffffff;
-  --surface-muted: #edf6f2;
-  --border: #d5dbd7;
-  --border-ink: #171614;
-  --text: #141917;
-  --text-muted: #4b5550;
-  --primary: #0b6b46;
-  --primary-hover: #085437;
-  --primary-soft: #edf6f2;
-  --footer-bg: #063724;
+  --surface-muted: #edf5f2;
+  --border: #d1dbd7;
+  --border-ink: #1f2937;
+  --text: #17211e;
+  --text-muted: #4e5d58;
+  --primary: #0b5d44;
+  --primary-hover: #084734;
+  --primary-soft: #edf5f2;
+  --footer-bg: #073828;
   --danger: #991b1b;
   --danger-soft: #fef2f2;
 }
@@ -49,7 +30,7 @@
   --color-footer: var(--footer-bg);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --font-sans: "Bornomala", var(--font-noto-bengali), Georgia, serif;
+  --font-sans: var(--font-bornomala), var(--font-ubuntu), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -61,8 +42,9 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: "Bornomala", var(--font-noto-bengali), Georgia, serif;
+  font-family: var(--font-bornomala), var(--font-ubuntu), sans-serif;
   font-weight: 400;
+  font-size: 16px;
   line-height: 1.75;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -78,37 +60,40 @@ th {
   font-weight: 700;
 }
 
-/* Crisp black-bordered transparency & admin ledger tables */
+/* Crisp bordered transparency & admin ledger tables */
 .ledger-table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid #171614;
+  border: 1px solid #1f2937;
   background-color: #ffffff;
 }
 
 .ledger-table th {
-  border: 1px solid #171614;
-  background-color: #edf6f2;
-  color: #141917;
+  border: 1px solid #1f2937;
+  background-color: #edf5f2;
+  color: #17211e;
   font-weight: 700;
   text-align: left;
-  padding: 0.65rem 0.75rem;
+  padding: 0.7rem 0.8rem;
   font-size: 0.875rem;
   line-height: 1.45;
   white-space: nowrap;
 }
 
 .ledger-table td {
-  border: 1px solid #171614;
-  color: #141917;
-  padding: 0.65rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  border: 1px solid #d1dbd7;
+  border-left: 1px solid #1f2937;
+  border-right: 1px solid #1f2937;
+  border-bottom: 1px solid #1f2937;
+  color: #17211e;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
   vertical-align: top;
 }
 
 .ledger-table tbody tr:nth-child(even) td {
-  background-color: #f7f8f7;
+  background-color: #f8faf9;
 }
 
 @media print {
@@ -118,7 +103,7 @@ th {
 
   body {
     background: #ffffff !important;
-    color: #141917 !important;
+    color: #17211e !important;
   }
 
   .no-print {
@@ -129,12 +114,12 @@ th {
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: 1px solid #171614 !important;
+    border: 1px solid #1f2937 !important;
     box-shadow: none !important;
   }
 
   .ledger-table th {
-    background-color: #edf6f2 !important;
+    background-color: #edf5f2 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

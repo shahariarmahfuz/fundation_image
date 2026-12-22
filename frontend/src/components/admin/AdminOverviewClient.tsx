@@ -70,7 +70,7 @@ export function AdminOverviewClient() {
   }, []);
 
   if (loading) {
-    return <p className="text-sm text-[#4B5550]">পরিসংখ্যান লোড হচ্ছে...</p>;
+    return <p className="text-sm text-[#4E5D58]">পরিসংখ্যান লোড হচ্ছে...</p>;
   }
 
   const cards = [
@@ -105,8 +105,8 @@ export function AdminOverviewClient() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold text-[#141917]">অ্যাডমিন ওভারভিউ</h1>
-        <p className="text-sm text-[#4B5550]">
+        <h1 className="text-2xl font-bold text-[#17211E]">অ্যাডমিন ওভারভিউ</h1>
+        <p className="text-sm text-[#4E5D58]">
           তাৎক্ষণিক অনুদান যাচাই, ব্যয় পরিচালনা এবং কার্যক্রম প্রকাশের কেন্দ্র।
         </p>
       </header>
@@ -117,12 +117,12 @@ export function AdminOverviewClient() {
         {cards.map((c) => (
           <Link key={c.label} href={c.href}>
             <Card
-              className={`h-full p-5 transition-colors hover:border-[#0B6B46] ${
-                c.highlight ? "border-[#171614] bg-[#EDF6F2]" : ""
+              className={`h-full p-5 transition-colors hover:border-[#0B5D44] ${
+                c.highlight ? "border-[#1F2937] bg-[#EDF5F2]" : ""
               }`}
             >
-              <p className="text-xs font-bold text-[#4B5550]">{c.label}</p>
-              <p className="mt-2 text-2xl font-bold tabular-nums text-[#0B6B46]">
+              <p className="text-xs font-bold text-[#4E5D58]">{c.label}</p>
+              <p className="mt-2 text-2xl font-bold tabular-nums text-[#0B5D44]">
                 {c.value}
               </p>
             </Card>
@@ -131,7 +131,7 @@ export function AdminOverviewClient() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold text-[#141917]">দ্রুত কাজ</h2>
+        <h2 className="text-lg font-bold text-[#17211E]">দ্রুত কাজ</h2>
         <div className="flex flex-wrap gap-3">
           {[
             { href: "/admin/donations", label: "অনুদান যাচাই করুন" },
@@ -143,7 +143,7 @@ export function AdminOverviewClient() {
             <Link
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-[42px] items-center rounded-md border border-[#D5DBD7] bg-white px-4 text-sm font-bold text-[#141917] hover:border-[#0B6B46] hover:bg-[#EDF6F2] hover:text-[#0B6B46]"
+              className="inline-flex min-h-[42px] items-center rounded-md border border-[#D1DBD7] bg-white px-4 text-sm font-bold text-[#17211E] hover:border-[#0B5D44] hover:bg-[#EDF5F2] hover:text-[#0B5D44]"
             >
               {link.label}
             </Link>

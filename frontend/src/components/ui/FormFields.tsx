@@ -5,7 +5,7 @@ import type {
 } from "react";
 
 const FIELD_BASE =
-  "w-full rounded-md border border-[#D5DBD7] bg-white px-3.5 py-2.5 text-sm sm:text-base text-[#141917] placeholder:text-[#4B5550]/70 focus:border-[#0B6B46] focus:outline-none focus:ring-2 focus:ring-[#0B6B46]/20 min-h-[44px]";
+  "w-full rounded-lg border border-[#D1DBD7] bg-white px-3.5 py-2.5 text-sm sm:text-base text-[#17211E] placeholder:text-[#4E5D58]/70 focus:border-[#0B5D44] focus:outline-none focus:ring-2 focus:ring-[#0B5D44]/20 min-h-[44px]";
 
 export function Input({
   className = "",
@@ -50,7 +50,7 @@ export function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className="mb-1.5 block text-sm font-bold text-[#141917]"
+      className="mb-1.5 block text-sm font-bold text-[#17211E]"
     >
       {children}
       {required && <span className="ml-1 text-[#991B1B]">*</span>}

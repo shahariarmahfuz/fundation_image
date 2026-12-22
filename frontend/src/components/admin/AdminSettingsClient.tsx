@@ -141,13 +141,13 @@ export function AdminSettingsClient() {
     }
   }
 
-  if (loading) return <p className="text-sm text-[#4B5550]">লোড হচ্ছে...</p>;
+  if (loading) return <p className="text-sm text-[#4E5D58]">লোড হচ্ছে...</p>;
 
   return (
     <form onSubmit={handleSave} className="max-w-4xl space-y-6">
       <header>
-        <h1 className="text-2xl font-bold text-[#141917]">সাইট ও পেমেন্ট সেটিংস</h1>
-        <p className="text-sm text-[#4B5550]">
+        <h1 className="text-2xl font-bold text-[#17211E]">সাইট ও পেমেন্ট সেটিংস</h1>
+        <p className="text-sm text-[#4E5D58]">
           ব্র্যান্ড, যোগাযোগ, নিবন্ধন, সোশ্যাল লিংক, হিরো স্লাইড ও পেমেন্ট অ্যাকাউন্ট
           হালনাগাদ করুন।
         </p>
@@ -156,7 +156,7 @@ export function AdminSettingsClient() {
       {feedback && <InlineAlert type={feedback.type} message={feedback.message} />}
 
       <Card className="space-y-4 p-5">
-        <h2 className="text-base font-bold text-[#0B6B46]">পরিচিতি ও যোগাযোগ</h2>
+        <h2 className="text-base font-bold text-[#0B5D44]">পরিচিতি ও যোগাযোগ</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <FieldLabel htmlFor="set-name-bn">নাম (বাংলা)</FieldLabel>
@@ -208,7 +208,7 @@ export function AdminSettingsClient() {
       </Card>
 
       <Card className="space-y-4 p-5">
-        <h2 className="text-base font-bold text-[#0B6B46]">পেমেন্ট অ্যাকাউন্টসমূহ</h2>
+        <h2 className="text-base font-bold text-[#0B5D44]">পেমেন্ট অ্যাকাউন্টসমূহ</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <FieldLabel htmlFor="set-bkash">bKash নম্বর</FieldLabel>
@@ -252,7 +252,7 @@ export function AdminSettingsClient() {
       </Card>
 
       <Card className="space-y-3 p-5">
-        <h2 className="text-base font-bold text-[#0B6B46]">হিরো স্লাইড (JSON)</h2>
+        <h2 className="text-base font-bold text-[#0B5D44]">হিরো স্লাইড (JSON)</h2>
         <Textarea
           id="set-hero-json"
           value={heroJson}

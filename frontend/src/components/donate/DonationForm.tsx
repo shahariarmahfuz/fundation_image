@@ -89,8 +89,8 @@ export function DonationForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 border-t border-[#D5DBD7] pt-5">
-      <p className="text-sm font-bold text-[#141917]">
+    <form onSubmit={handleSubmit} className="space-y-4 border-t border-[#D1DBD7] pt-5">
+      <p className="text-sm font-bold text-[#17211E]">
         ৪. আপনার ও ট্রানজেকশনের তথ্য জমা দিন
       </p>
 
@@ -123,12 +123,12 @@ export function DonationForm({
         </div>
       </div>
 
-      <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-md border border-[#D5DBD7] bg-[#F7F8F7] px-3.5 py-2 text-sm text-[#141917]">
+      <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-md border border-[#D1DBD7] bg-[#F8FAF9] px-3.5 py-2 text-sm text-[#17211E]">
         <input
           type="checkbox"
           checked={isAnonymous}
           onChange={(e) => setIsAnonymous(e.target.checked)}
-          className="h-4 w-4 accent-[#0B6B46]"
+          className="h-4 w-4 accent-[#0B5D44]"
         />
         <span>
           <strong>নাম প্রকাশে অনিচ্ছুক</strong> (স্বচ্ছতা খাতায় আপনার নাম গোপন
@@ -148,7 +148,7 @@ export function DonationForm({
           maxLength={100}
           required
         />
-        <p className="mt-1 text-xs text-[#4B5550]">
+        <p className="mt-1 text-xs text-[#4E5D58]">
           আপনার ট্রানজেকশন আইডি ও যোগাযোগের নম্বর কখনোই জনসম্মুখে দেখানো হয় না।
         </p>
       </div>
