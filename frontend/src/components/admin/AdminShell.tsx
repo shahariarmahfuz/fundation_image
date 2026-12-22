@@ -139,24 +139,24 @@ export function AdminShell({
 
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex bg-[#141917]/40 lg:hidden"
+          className="fixed inset-0 z-[100] flex bg-[#141917]/50 lg:hidden"
           onClick={() => setDrawerOpen(false)}
         >
           <aside
-            className="h-full w-64 bg-white shadow-xl"
+            className="flex h-dvh w-64 flex-col bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-end p-2">
+            <div className="flex shrink-0 justify-end border-b border-[#D5DBD7] p-2">
               <button
                 type="button"
                 aria-label="মেনু বন্ধ করুন"
                 onClick={() => setDrawerOpen(false)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#D5DBD7]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-[#D5DBD7] text-[#141917]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            {navContent}
+            <div className="min-h-0 flex-1">{navContent}</div>
           </aside>
         </div>
       )}
