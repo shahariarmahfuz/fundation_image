@@ -61,10 +61,10 @@ Open `http://localhost:3000` (public site) and `http://localhost:3000/admin/logi
 Place these client-supplied files in `frontend/public/`:
 
 - **`frontend/public/images/logo.png`** — Uploaded 4-hands logo (ideally with transparent or clean white background). `BrandLogo.tsx` detects it automatically and frames it inside a white rounded badge with `mix-blend-mode: multiply`. Until added, a clean emerald SVG emblem renders with zero 404s.
-- **`frontend/public/fonts/Bornomala-Regular.woff2`** (weight `400`)
-- **`frontend/public/fonts/Bornomala-Bold.woff2`** (weight `700`)
+- **`frontend/public/fonts/Bornomala-Regular.woff2`** (weight `400`, already bundled — SIL OFL)
+- **`frontend/public/fonts/Bornomala-Bold.woff2`** (weight `700`, already bundled — SIL OFL)
 
-`layout.tsx` emits `<link rel="preload">` tags for the `.woff2` files automatically once placed, and falls back to `Noto Sans Bengali` (`400`/`700` only) until then.
+`layout.tsx` emits `<link rel="preload">` tags for both self-hosted `Bornomala` `.woff2` files automatically, with `Noto Sans Bengali` (`400`/`700` only) as fallback.
 
 ## 5. Production Deployment (Single-Container Docker on Render.com)
 
