@@ -39,7 +39,7 @@ async fn main() {
         std::process::exit(1);
     }
 
-    let bind_addr = SocketAddr::from(([0, 0, 0, 0], config.port));
+    let bind_addr = SocketAddr::from((config.bind_host, config.port));
     let app_env = config.app_env.clone();
     let state = AppState::new(pool, config);
 

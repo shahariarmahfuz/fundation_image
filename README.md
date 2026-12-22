@@ -66,12 +66,52 @@ Place these client-supplied files in `frontend/public/`:
 
 `layout.tsx` emits `<link rel="preload">` tags for the `.woff2` files automatically once placed, and falls back to `Noto Sans Bengali` (`400`/`700` only) until then.
 
-## 5. Production Deployment Notes
+## 5. Production Deployment (Single-Container Docker on Render.com)
 
-- Build with `backend/Dockerfile` and `frontend/Dockerfile` (Next.js `output: "standalone"`).
-- **Reverse-Proxy & HTTPS Cookies:** Set `APP_ENV=production` on the backend so `bf_admin_token` is sent with `Secure`. Serve both the frontend and API over HTTPS. For best `SameSite=Lax` cookie reliability across browsers, host the API on the same registrable site (e.g., `https://api.yourdomain.org` and `https://yourdomain.org`) or reverse-proxy `/api/*` under the frontend origin.
-- **CORS:** Set `CORS_ORIGIN` to the exact production frontend URL (no trailing slash, never `*`).
-- **Admin Routes SEO:** All `/admin/*` pages emit `noindex, nofollow` and `src/app/robots.ts` disallows `/admin` and `/api`. Do not place a static `public/robots.txt` file.
+The root [`Dockerfile`](./Dockerfile) runs **Nginx + Next.js + Rust Axum** inside a single container so only Nginx (frontend) is exposed publicly on `$PORT` and the Rust API stays strictly bound to internal loopback (`127.0.0.1:8080`):
+
+```text
+              Internet
+                 │
+    ┌────────────▼────────────┐
+    │   Render Web Service    │
+    │   (Single Container)    │
+    ├─────────────────────────┤
+    │  NGINX (0.0.0.0:$PORT)  │
+    │    ┌───────┴───────┐    │
+    │    ▼               ▼    │
+    │  Next.js       Rust Axum│
+    │  :3000         :8080    │
+    │  (127.0.0.1 loopback)   │
+    └────────────┬────────────┘
+                 │
+    ┌────────────▼────────────┐
+    │    Neon PostgreSQL      │
+    │  (External Managed DB)  │
+    └─────────────────────────┘
+```
+
+- **Same-origin cookies & zero CORS issues:** The browser calls `/api/...` on the frontend domain; Nginx proxies `/api/` to `127.0.0.1:8080` and `/` to `127.0.0.1:3000`.
+- **Render setup:** Deploy directly with [`render.yaml`](./render.yaml) (or create a Web Service with Runtime = `Docker`, Dockerfile Path = `./Dockerfile`, Health Check Path = `/api/health`).
+- **Required Render env vars:**
+  - `DATABASE_URL` — Neon Postgres connection string (`?sslmode=require`)
+  - `JWT_SECRET` — random secret (`>= 32` characters)
+  - `CORS_ORIGIN` — optional; defaults to `$RENDER_EXTERNAL_URL` (set to your custom `https://...` domain when attached)
+  - `NEXT_PUBLIC_SITE_URL` — optional; defaults to `$RENDER_EXTERNAL_URL` (set to your custom `https://...` domain for OG/sitemap/`robots.txt`)
+  - `APP_ENV=production`, `TRUST_PROXY=true`, `BIND_HOST=127.0.0.1`
+  - `RUN_SEED_ON_START=false` (set `"true"` once with `SEED_ADMIN_EMAIL` & `SEED_ADMIN_PASSWORD` only on initial boot, then turn back to `"false"`).
+- **Local single-container test:**
+  ```bash
+  docker build -t bhratritya .
+  docker run --rm -p 10000:10000 \
+    -e PORT=10000 \
+    -e APP_ENV=development \
+    -e DATABASE_URL="postgresql://..." \
+    -e JWT_SECRET="replace-with-32-plus-char-secret-key" \
+    bhratritya
+  ```
+- **Separate-container option:** Standalone `backend/Dockerfile` and `frontend/Dockerfile` remain available if you ever split services across hosts.
+- **Admin Routes SEO:** All `/admin/*` pages emit `noindex, nofollow` and `src/app/robots.ts` dynamically disallows `/admin` and `/api`. Do not place a static `public/robots.txt` file.
 - **Facebook / WhatsApp OG Previews:** Keep OG images as `1200x630` JPG or PNG (`frontend/public/images/og-default.jpg` is already sized `1200x630` JPG).
 
 ## 6. Pre-Launch Client Data Checklist

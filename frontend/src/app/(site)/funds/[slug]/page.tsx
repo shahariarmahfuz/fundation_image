@@ -10,8 +10,6 @@ import { fetchFundBySlug } from "@/lib/api";
 import { formatBdt, formatBnNumber, fundStatusLabel, pickFundImage } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
-
 export async function generateMetadata({
   params,
 }: {

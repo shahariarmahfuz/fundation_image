@@ -6,8 +6,6 @@ import { Card } from "@/components/ui/Card";
 import { fetchOverview } from "@/lib/api";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = buildMetadata({
   title: "আমাদের সম্পর্কে",
   description:

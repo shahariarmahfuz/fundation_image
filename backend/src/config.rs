@@ -1,11 +1,14 @@
 use std::env;
+use std::net::IpAddr;
 
 #[derive(Clone, Debug)]
 pub struct Config {
     pub database_url: String,
     pub jwt_secret: String,
     pub cors_origin: String,
+    pub bind_host: IpAddr,
     pub port: u16,
+    pub trust_proxy: bool,
     pub app_env: String,
     pub seed_admin_email: Option<String>,
     pub seed_admin_password: Option<String>,
@@ -36,6 +39,14 @@ impl Config {
             return Err("CORS_ORIGIN must be an explicit origin, not empty or '*'".to_string());
         }
 
+        let bind_host = match env::var("BIND_HOST") {
+            Ok(raw) if !raw.trim().is_empty() => raw
+                .trim()
+                .parse::<IpAddr>()
+                .map_err(|_| format!("Invalid BIND_HOST value: {raw}"))?,
+            _ => IpAddr::from([0, 0, 0, 0]),
+        };
+
         let port = match env::var("PORT") {
             Ok(raw) if !raw.trim().is_empty() => raw
                 .trim()
@@ -44,6 +55,10 @@ impl Config {
             _ => 8080,
         };
 
+        let trust_proxy = env::var("TRUST_PROXY")
+            .map(|v| matches!(v.trim().to_lowercase().as_str(), "1" | "true" | "yes"))
+            .unwrap_or(false);
+
         let seed_admin_email = optional_var("SEED_ADMIN_EMAIL");
         let seed_admin_password = optional_var("SEED_ADMIN_PASSWORD");
 
@@ -51,7 +66,9 @@ impl Config {
             database_url,
             jwt_secret,
             cors_origin,
+            bind_host,
             port,
+            trust_proxy,
             app_env,
             seed_admin_email,
             seed_admin_password,

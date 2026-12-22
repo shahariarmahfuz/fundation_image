@@ -11,8 +11,6 @@ import { fetchOverview } from "@/lib/api";
 import { DEFAULT_SETTINGS } from "@/lib/fallback";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
-
 export const metadata: Metadata = buildMetadata({
   title: "ভ্রাতৃত্ব ফাউন্ডেশন — মানবতার সেবায়, স্বচ্ছতার সাথে",
   description:

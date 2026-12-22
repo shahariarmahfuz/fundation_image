@@ -7,6 +7,7 @@ use axum::extract::{ConnectInfo, FromRequestParts};
 use axum::http::request::Parts;
 
 use crate::error::{AppError, AppResult};
+use crate::state::AppState;
 
 #[derive(Clone)]
 pub struct RateLimiter {
@@ -55,14 +56,50 @@ impl RateLimiter {
     }
 }
 
-/// Extracts the direct socket peer IP without trusting spoofable forwarding headers.
+/// Extracts the client IP from proxy headers only when `TRUST_PROXY=true` (e.g., behind Nginx).
 #[derive(Debug, Clone, Copy)]
 pub struct ClientIp(pub IpAddr);
 
-impl<S: Send + Sync> FromRequestParts<S> for ClientIp {
+fn parse_forwarded_ip(parts: &Parts) -> Option<IpAddr> {
+    if let Some(val) = parts
+        .headers
+        .get("true-client-ip")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|s| s.trim().parse::<IpAddr>().ok())
+    {
+        return Some(val);
+    }
+
+    if let Some(val) = parts
+        .headers
+        .get("x-forwarded-for")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|s| s.split(',').next())
+        .and_then(|s| s.trim().parse::<IpAddr>().ok())
+    {
+        return Some(val);
+    }
+
+    parts
+        .headers
+        .get("x-real-ip")
+        .and_then(|v| v.to_str().ok())
+        .and_then(|s| s.trim().parse::<IpAddr>().ok())
+}
+
+impl FromRequestParts<AppState> for ClientIp {
     type Rejection = std::convert::Infallible;
 
-    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
+    async fn from_request_parts(
+        parts: &mut Parts,
+        state: &AppState,
+    ) -> Result<Self, Self::Rejection> {
+        if state.config.trust_proxy
+            && let Some(forwarded) = parse_forwarded_ip(parts)
+        {
+            return Ok(Self(forwarded));
+        }
+
         let ip = parts
             .extensions
             .get::<ConnectInfo<SocketAddr>>()
