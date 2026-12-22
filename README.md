@@ -60,7 +60,7 @@ Open `http://localhost:3000` (public site) and `http://localhost:3000/admin/logi
 
 Place these client-supplied files in `frontend/public/`:
 
-- **`frontend/public/images/logo.png`** — Uploaded 4-hands logo (ideally with transparent or clean white background). `BrandLogo.tsx` detects it automatically and frames it inside a white rounded badge with `mix-blend-mode: multiply`. Until added, a clean emerald SVG emblem renders with zero 404s.
+- **`frontend/public/images/logo.png`** — Uploaded 4-hands logo (already bundled with transparent background and rendered directly with no border). Also generated into `frontend/src/app/favicon.ico` (`16–64px`), `frontend/src/app/icon.png` (`512x512`), and `frontend/src/app/apple-icon.png` (`180x180`, white canvas for iOS).
 - **`frontend/public/fonts/Bornomala-Regular.woff2`** (weight `400`, already bundled — SIL OFL)
 - **`frontend/public/fonts/Bornomala-Bold.woff2`** (weight `700`, already bundled — SIL OFL)
 

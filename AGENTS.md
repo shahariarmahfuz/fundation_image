@@ -26,7 +26,7 @@ These architecture, design, security, and modularity rules are **locked** across
 
 ## Logo & Typography
 
-- Logo: Uploaded 4-hands logo at `frontend/public/images/logo.png`, rendered inside a clean white rounded frame with a subtle dark border (strip or mask its grey background).
+- Logo: Uploaded 4-hands logo at `frontend/public/images/logo.png` (grey background stripped to transparent PNG), rendered directly with **no border or surrounding frame**. Also used for `src/app/favicon.ico`, `src/app/icon.png`, and `src/app/apple-icon.png` (white canvas for iOS).
 - Typography: Self-hosted **`Bornomala`** `.woff2` font files ONLY in weights `400` (Regular) and `700` (Bold).
   - Body `line-height: 1.75`
   - **Never** fake intermediate weights (`500`, `600`, `800`).

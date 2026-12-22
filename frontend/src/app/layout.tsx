@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             name: SITE_NAME_BN,
             alternateName: SITE_NAME_EN,
             url: siteUrl,
-            logo: absoluteUrl(DEFAULT_OG_IMAGE),
+            logo: absoluteUrl("/images/logo.png"),
             description:
               "বাংলাদেশভিত্তিক মানবিক কল্যাণ ও স্বেচ্ছাসেবী ফাউন্ডেশন।",
             address: {
